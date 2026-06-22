@@ -10,9 +10,17 @@ El repositorio conserva snapshots reproducibles en
 `data/contracts/daily-signals.schema.json`. Ese contrato sigue siendo la fuente
 local de intercambio para generar, auditar, consultar y reconstruir senales.
 
-No existe todavia `api/`, `package.json`, migracion SQL ni proyecto Supabase
-registrado en el repositorio. Cualquier creacion de proyecto, instalacion de
-dependencias, migracion o insercion de datos reales requiere aprobacion expresa.
+Existe una primera ruta server-side bajo `api/`:
+
+- `GET /api/snapshots`: lista fechas disponibles desde Supabase.
+- `GET /api/snapshots/:date`: devuelve el `raw_snapshot` persistido.
+- `POST /api/snapshots`: valida contrato y persiste snapshots cuando la
+  escritura real esta habilitada.
+
+Tambien existe la migracion
+`supabase/migrations/20260622000000_create_airadar_persistence.sql`.
+Cualquier creacion de proyecto, instalacion de dependencias, aplicacion de
+migraciones o insercion de datos reales sigue requiriendo aprobacion expresa.
 
 ## Proyecto Supabase
 
@@ -21,8 +29,9 @@ produccion.
 
 Registrar estos datos cuando el proyecto exista:
 
-- `project_ref`: pendiente.
-- Region: pendiente.
+- `project_ref`: `ttwklqfvkguevmckjfsw` para el proyecto de desarrollo
+  observado durante la prueba E2E del 2026-06-22.
+- Region: `us-west-2`.
 - Owner responsable: pendiente.
 - Entorno: desarrollo.
 
@@ -114,14 +123,14 @@ hasta definir un modelo de lectura concreto. Si se agregan vistas, usar
 La clave `service_role` solo puede vivir en entorno server-side. Nunca usar
 variables con prefijo publico para esa clave.
 
-## API Server-Side Planeada
+## API Server-Side
 
-Agregar endpoints bajo `api/` cuando se implemente la persistencia:
+Endpoints implementados bajo `api/`:
 
-- `POST /api/snapshots`: valida el contrato JSON, ejecuta auditoria, guarda el
-  snapshot, las senales y las fuentes en Supabase.
-- `GET /api/snapshots/:date`: devuelve el snapshot reconstruido desde filas
-  normalizadas o `raw_snapshot` si se decide priorizar fidelidad exacta.
+- `POST /api/snapshots`: valida el contrato JSON y guarda el snapshot, las
+  senales y las fuentes en Supabase. `AIRADAR_DRY_RUN` es `true` por defecto.
+- `GET /api/snapshots`: devuelve fechas persistidas.
+- `GET /api/snapshots/:date`: devuelve el `raw_snapshot` persistido.
 
 Errores esperados:
 
@@ -154,8 +163,8 @@ Antes de guardar:
 
 1. Validar JSON contra `data/contracts/daily-signals.schema.json`.
 2. Exigir `contractVersion: "1.0.0"` y `sourceFallback` en nuevas
-   persistencias. El contrato aun no lo marca obligatorio porque existe al menos
-   un snapshot historico sin ese campo.
+   persistencias. La API lo valida mediante `src/snapshot-contract.js`; el
+   contrato JSON conserva compatibilidad de lectura con snapshots historicos.
 3. Ejecutar auditoria con `verify-ai-news-sources`; si existe un archivo
    compatible, usar `scripts/audit_snapshot.py <snapshot.json> --strict`.
 4. Ejecutar `python -m unittest discover -s test -p "test_*.py" -v` para no
@@ -172,6 +181,10 @@ Cuando exista API, probar:
 
 En Supabase, confirmar que indices y constraints impiden duplicados por
 `snapshot_date`, `(snapshot_id, signal_slug)` y `(signal_id, url)`.
+
+Nota 2026: Supabase cambio el comportamiento de exposicion automatica de tablas
+en el Data API. La migracion incluye `grant` explicitos para `service_role` y
+mantiene RLS habilitado en las tablas de `public`.
 
 ## Aprobaciones Requeridas
 

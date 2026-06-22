@@ -31,8 +31,10 @@ python scripts/audit_snapshot.py snapshots/daily/YYYY-MM-DD.json --strict
 
 8. Respetar `AIRADAR_DRY_RUN=true` como default seguro. En dry-run, validar y
    reportar lo que se guardaria sin llamar a Supabase.
-9. Si existe una API server-side, guardar solo mediante esa API. No insertar
-   directamente en Supabase desde el agente.
+9. Si existe una API server-side, guardar solo mediante esa API. En este repo,
+   usar `POST /api/snapshots` y conservar `AIRADAR_DRY_RUN=true` salvo que el
+   usuario apruebe escritura real. No insertar directamente en Supabase desde el
+   agente.
 10. Registrar el resultado: fecha, cantidad de senales, veredicto de auditoria,
     dry-run o persistencia real, y errores explicitos si los hay.
 
