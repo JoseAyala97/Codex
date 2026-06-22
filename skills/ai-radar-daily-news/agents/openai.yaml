@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI Radar Daily News"
+  short_description: "Convierte noticias de IA en senales diarias"
+  default_prompt: "Use $ai-radar-daily-news para consultar fuentes de Notion, buscar noticias recientes de IA y convertirlas en senales estructuradas."

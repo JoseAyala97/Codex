@@ -1,0 +1,189 @@
+{
+  "contractVersion": "1.0.0",
+  "date": "2026-06-10",
+  "generatedAt": "2026-06-10T12:00:00Z",
+  "query": "5 noticias recientes de inteligencia artificial convertidas en senales de AI Radar",
+  "selectionCriteria": [
+    "recencia",
+    "impacto tecnologico o estrategico",
+    "evidencia disponible",
+    "accionabilidad para builders"
+  ],
+  "signals": [
+    {
+      "id": "anthropic-publica-claude-fable-5",
+      "title": "Anthropic publica Claude Fable 5",
+      "category": "model",
+      "sources": [
+        {
+          "name": "The Verge",
+          "url": "https://www.theverge.com/news/946725/anthropic-releases-claude-fable-5-mythos",
+          "sourceType": "independent"
+        },
+        {
+          "name": "Axios",
+          "url": "https://www.axios.com/2026/06/09/anthropic-mythos-class-safeguards",
+          "sourceType": "independent"
+        },
+        {
+          "name": "Business Insider",
+          "url": "https://www.businessinsider.com/anthropic-claude-fable-5-mythos-class-model-release-2026-6",
+          "sourceType": "independent"
+        },
+        {
+          "name": "Axios",
+          "url": "https://www.axios.com/2026/06/09/anthropic-mythos-class-safeguards",
+          "sourceType": "independent"
+        }
+      ],
+      "evidence": {
+        "summary": "Cuatro medios coinciden en el lanzamiento, la disponibilidad y las restricciones para usos sensibles.",
+        "strength": "medium",
+        "limitations": [
+          "Las afirmaciones de rendimiento provienen principalmente de Anthropic.",
+          "No se encontro una evaluacion independiente completa."
+        ]
+      },
+      "impact": {
+        "level": "high",
+        "summary": "Lleva capacidades avanzadas de programacion, razonamiento y ciberseguridad a usuarios generales."
+      },
+      "action": "Evaluar el modelo con tareas reales y comparar calidad, bloqueos y coste frente a modelos anteriores.",
+      "status": "partially-confirmed"
+    },
+    {
+      "id": "apple-presenta-siri-renovada-con-ia",
+      "title": "Apple presenta una Siri renovada con IA",
+      "category": "product",
+      "sources": [
+        {
+          "name": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/946780/apples-ai-promises-are-finally-almost-sort-of-here",
+          "sourceType": "independent"
+        },
+        {
+          "name": "Axios",
+          "url": "https://www.axios.com/2026/06/09/apple-siri-ai-agents-wwdc",
+          "sourceType": "independent"
+        },
+        {
+          "name": "Investors.com",
+          "url": "https://www.investors.com/news/technology/apple-stock-slides-after-ai-strategy-reveal-wwdc-2026/",
+          "sourceType": "analysis"
+        }
+      ],
+      "evidence": {
+        "summary": "La nueva Siri fue demostrada y existe cobertura de pruebas tempranas, pero el despliegue general sigue pendiente.",
+        "strength": "medium",
+        "limitations": [
+          "La disponibilidad final puede variar por region.",
+          "Las capacidades observadas corresponden a una version preliminar."
+        ]
+      },
+      "impact": {
+        "level": "high",
+        "summary": "Puede llevar agentes con acceso a contexto personal a millones de dispositivos."
+      },
+      "action": "Probar la beta y revisar oportunidades de integracion con acciones y contexto del sistema.",
+      "status": "announced"
+    },
+    {
+      "id": "plataforma-financia-infraestructura-de-ia",
+      "title": "Broadcom, Apollo y Blackstone financiaran infraestructura de IA",
+      "category": "infrastructure",
+      "sources": [
+        {
+          "name": "Wall Street Journal",
+          "url": "https://www.wsj.com/tech/ai/broadcom-apollo-blackstone-launch-35-billion-ai-infrastructure-platform-8fc8f65e",
+          "sourceType": "independent"
+        },
+        {
+          "name": "Barron's",
+          "url": "https://www.barrons.com/articles/broadcom-apollo-blackstone-ai-infrastructure-platform-d5c2e872",
+          "sourceType": "analysis"
+        }
+      ],
+      "evidence": {
+        "summary": "Dos medios reportan una plataforma inicial de 35000 millones de dolares para infraestructura y chips personalizados.",
+        "strength": "medium",
+        "limitations": [
+          "Los objetivos de capacidad y despliegue todavia no se han ejecutado.",
+          "No se incluyo una fuente primaria en la busqueda."
+        ]
+      },
+      "impact": {
+        "level": "high",
+        "summary": "Refuerza alternativas a Nvidia y convierte la financiacion de capacidad computacional en una industria propia."
+      },
+      "action": "Seguir costes de inferencia y disponibilidad de aceleradores personalizados durante 2026.",
+      "status": "announced"
+    },
+    {
+      "id": "laboratorios-restringen-modelos-de-ciberseguridad",
+      "title": "Los laboratorios restringen el acceso a modelos avanzados de ciberseguridad",
+      "category": "security",
+      "sources": [
+        {
+          "name": "Axios",
+          "url": "https://www.axios.com/2026/06/09/anthropic-openai-mythos-ai-model-access",
+          "sourceType": "independent"
+        },
+        {
+          "name": "The Verge",
+          "url": "https://www.theverge.com/news/946725/anthropic-releases-claude-fable-5-mythos",
+          "sourceType": "independent"
+        }
+      ],
+      "evidence": {
+        "summary": "La cobertura coincide en que OpenAI y Anthropic usan o preparan programas de acceso controlado para capacidades sensibles.",
+        "strength": "medium",
+        "limitations": [
+          "Los programas se encuentran en etapas diferentes.",
+          "Los criterios completos de acceso no son publicos."
+        ]
+      },
+      "impact": {
+        "level": "high",
+        "summary": "Los laboratorios privados pueden convertirse en intermediarios de capacidades criticas de seguridad."
+      },
+      "action": "Revisar requisitos de acceso y evitar depender de un unico proveedor para flujos de seguridad.",
+      "status": "partially-confirmed"
+    },
+    {
+      "id": "openai-presenta-documentacion-confidencial-para-ipo",
+      "title": "OpenAI presenta documentacion confidencial para una posible salida a bolsa",
+      "category": "business",
+      "sources": [
+        {
+          "name": "The Guardian",
+          "url": "https://www.theguardian.com/business/live/2026/jun/09/chip-stocks-bounce-back-kospi-openai-wall-street-float-stock-markets-oil-live-news-updates",
+          "sourceType": "independent"
+        },
+        {
+          "name": "Business Insider",
+          "url": "https://www.businessinsider.com/openai-ipo-reactions-2026-6",
+          "sourceType": "independent"
+        },
+        {
+          "name": "MarketWatch",
+          "url": "https://www.marketwatch.com/story/as-spacex-ipo-anticipation-heats-up-what-2026s-biggest-ipos-say-about-investor-demand-f38ad821",
+          "sourceType": "analysis"
+        }
+      ],
+      "evidence": {
+        "summary": "Varios medios coinciden en que OpenAI presento de forma confidencial documentacion para preparar una posible oferta publica.",
+        "strength": "medium",
+        "limitations": [
+          "La presentacion confidencial no es visible publicamente.",
+          "La empresa puede retrasar o cancelar la salida a bolsa."
+        ]
+      },
+      "impact": {
+        "level": "high",
+        "summary": "Una salida a bolsa aumentaria la transparencia financiera y podria cambiar las prioridades de inversion y producto de OpenAI."
+      },
+      "action": "Seguir cualquier registro publico posterior y evaluar cambios en precios, capacidad e incentivos del proveedor.",
+      "status": "reported"
+    }
+  ]
+}

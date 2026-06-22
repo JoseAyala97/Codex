@@ -1,0 +1,130 @@
+{
+  "contractVersion": "1.0.0",
+  "date": "2026-06-11",
+  "generatedAt": "2026-06-11T12:00:00Z",
+  "query": "Noticias de inteligencia artificial publicadas o actualizadas el 11 de junio de 2026",
+  "selectionCriteria": [
+    "publicacion o actualizacion en la fecha de corte",
+    "impacto tecnologico o estrategico",
+    "evidencia verificable",
+    "accionabilidad para builders"
+  ],
+  "sourceFallback": {
+    "used": true,
+    "reason": "Notion respondio con la base y su esquema, pero la integracion disponible no expuso las filas activas para regenerar el cache; se uso config/sources.json.",
+    "cacheGeneratedAt": "2026-06-11T00:00:00Z"
+  },
+  "signals": [
+    {
+      "id": "openai-publica-caso-codex-simulacion-agujeros-negros",
+      "title": "OpenAI publica un caso de uso de Codex para simular agujeros negros",
+      "category": "research",
+      "sources": [
+        {
+          "name": "OpenAI",
+          "url": "https://openai.com/index/using-codex-to-simulate-black-holes/",
+          "sourceType": "primary"
+        },
+        {
+          "name": "A new covariant formalism for kinetic plasma simulations in curved spacetimes",
+          "url": "https://arxiv.org/abs/2309.07231",
+          "sourceType": "analysis"
+        }
+      ],
+      "evidence": {
+        "summary": "OpenAI publico el 11 de junio de 2026 un caso de uso que describe como el astrofisico Chi-kwan Chan emplea Codex para proponer, implementar y probar algoritmos de simulacion. Un trabajo academico previo confirma el contexto cientifico, pero no corrobora el uso especifico de Codex ni sus resultados.",
+        "strength": "low",
+        "limitations": [
+          "El uso especifico de Codex solo esta documentado por OpenAI.",
+          "Los algoritmos y resultados descritos siguen en pruebas.",
+          "No se encontro corroboracion independiente publicada hoy."
+        ]
+      },
+      "impact": {
+        "level": "medium",
+        "summary": "Muestra un flujo de trabajo potencial para usar agentes de codigo en investigacion cientifica especializada, con revision humana y pruebas contra soluciones conocidas."
+      },
+      "action": "Evaluar Codex en una tarea cientifica acotada, exigir pruebas reproducibles y revisar manualmente cada algoritmo generado.",
+      "status": "reported"
+    },
+    {
+      "id": "comunidad-reporta-diferencias-tokens-imagenes-gpt-5",
+      "title": "La comunidad reporta posibles diferencias de tokens de imagen entre endpoints GPT-5",
+      "category": "product",
+      "sources": [
+        {
+          "name": "OpenAI Developer Community",
+          "url": "https://community.openai.com/t/responses-api-gpt-5-ignores-the-detail-parameter-on-image-inputs/1344058/23",
+          "sourceType": "analysis"
+        }
+      ],
+      "evidence": {
+        "summary": "Un usuario publico el 11 de junio de 2026 comparaciones de consumo de tokens de imagen entre Chat Completions y Responses para varios modelos GPT-5.",
+        "strength": "low",
+        "limitations": [
+          "Existe un unico reporte de usuario.",
+          "No se reviso codigo reproducible ni documentacion oficial.",
+          "No existe corroboracion independiente."
+        ]
+      },
+      "impact": {
+        "level": "medium",
+        "summary": "Una diferencia real podria afectar estimaciones de coste y consistencia entre endpoints."
+      },
+      "action": "Reproducir la prueba con imagenes controladas y comparar tokens facturados antes de ajustar produccion.",
+      "status": "watch"
+    },
+    {
+      "id": "comunidad-reporta-comandos-codex-localizados",
+      "title": "La comunidad reporta que comandos slash de Codex podrían depender del idioma",
+      "category": "product",
+      "sources": [
+        {
+          "name": "OpenAI Developer Community",
+          "url": "https://community.openai.com/t/codex-app-english-slash-commands-like-plan-do-not-work-when-ui-language-is-localized/1383319",
+          "sourceType": "analysis"
+        }
+      ],
+      "evidence": {
+        "summary": "Un usuario reporto el 11 de junio de 2026 que comandos slash en ingles dejan de funcionar al localizar la interfaz de Codex.",
+        "strength": "low",
+        "limitations": [
+          "El hilo contiene una sola publicacion.",
+          "No existe reproduccion independiente ni respuesta oficial."
+        ]
+      },
+      "impact": {
+        "level": "low",
+        "summary": "Podria afectar flujos de usuarios que trabajan con una interfaz localizada."
+      },
+      "action": "Intentar reproducir el comportamiento en una instalacion no critica y seguir el hilo por confirmacion oficial.",
+      "status": "watch"
+    },
+    {
+      "id": "comunidad-reporta-conversaciones-codex-ocultas",
+      "title": "La comunidad reporta conversaciones de Codex ocultas después de reiniciar",
+      "category": "product",
+      "sources": [
+        {
+          "name": "OpenAI Developer Community",
+          "url": "https://community.openai.com/t/codex-app-conversations-disappear-marked-unread-resort-after-a-restart-mac-os/1378824/5",
+          "sourceType": "analysis"
+        }
+      ],
+      "evidence": {
+        "summary": "Un usuario de Windows agrego el 11 de junio de 2026 un reporte sobre conversaciones que desaparecen del panel despues de actualizar y reiniciar, aunque siguen visibles mediante busqueda.",
+        "strength": "low",
+        "limitations": [
+          "Los reportes de Windows y macOS pueden tener causas distintas.",
+          "No existe respuesta oficial ni evidencia de perdida real de datos."
+        ]
+      },
+      "impact": {
+        "level": "medium",
+        "summary": "Si se reproduce, puede afectar la continuidad de trabajo y la confianza en el historial local."
+      },
+      "action": "Verificar que las conversaciones sigan accesibles mediante busqueda y conservar respaldos antes de actualizar.",
+      "status": "watch"
+    }
+  ]
+}

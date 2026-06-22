@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Radar</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#ranking">Saltar al ranking</a>
+
+    <header class="app-header">
+      <div class="brand">AI Radar</div>
+
+      <nav class="mode-switch" aria-label="Modo de lectura">
+        <button class="mode-button" type="button">Reader</button>
+        <button class="mode-button is-active" type="button" aria-current="page">Operator</button>
+      </nav>
+
+      <div class="header-actions">
+        <label class="global-search">
+          <span class="sr-only">Buscar en todas las senales</span>
+          <span aria-hidden="true">⌕</span>
+          <input id="global-search" type="search" placeholder="Search signals, sources, topics...">
+        </label>
+        <button class="icon-button" type="button" aria-label="Notificaciones">
+          <span aria-hidden="true">!</span>
+          <span class="notification-count">3</span>
+        </button>
+        <button class="settings-button" type="button" aria-label="Configuracion">
+          <span aria-hidden="true">⚙</span>
+          <span>Settings</span>
+        </button>
+        <button class="avatar-button" type="button" aria-label="Cuenta AB">AB</button>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <section class="page-title" aria-labelledby="ranking">
+        <h1 id="ranking">Ranking</h1>
+        <p>Ranking reproducible de senales de IA basado en impacto y confianza.</p>
+      </section>
+
+      <section class="toolbar" aria-label="Filtros de ranking">
+        <label class="field search-field">
+          <span class="sr-only">Buscar senales</span>
+          <span aria-hidden="true">⌕</span>
+          <input id="signal-search" type="search" placeholder="Search signals">
+        </label>
+
+        <label class="field">
+          <span>Date</span>
+          <select id="date-filter" aria-label="Fecha del snapshot"></select>
+        </label>
+
+        <label class="field">
+          <span>Source</span>
+          <select id="source-filter" aria-label="Filtrar por fuente">
+            <option value="all">All Sources</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="sr-only">Filtrar por impacto</span>
+          <select id="impact-filter" aria-label="Filtrar por impacto">
+            <option value="all">Impact: All</option>
+            <option value="high">Impact: High</option>
+            <option value="medium">Impact: Medium</option>
+            <option value="low">Impact: Low</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="sr-only">Filtrar por confianza</span>
+          <select id="confidence-filter" aria-label="Filtrar por confianza">
+            <option value="all">Confidence: All</option>
+            <option value="high">Confidence: High</option>
+            <option value="medium">Confidence: Medium</option>
+            <option value="low">Confidence: Low</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="sr-only">Filtrar por estado</span>
+          <select id="status-filter" aria-label="Filtrar por estado">
+            <option value="all">Status: All</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="partially-confirmed">Partially confirmed</option>
+            <option value="announced">Announced</option>
+            <option value="reported">Reported</option>
+            <option value="watch">Watch</option>
+          </select>
+        </label>
+
+        <button class="filter-button" type="button" id="clear-filters">
+          Filters <span id="filter-count">0</span>
+        </button>
+
+        <button class="secondary-button" type="button" id="refresh-button">
+          <span aria-hidden="true">↻</span>
+          Refresh
+        </button>
+      </section>
+
+      <section class="snapshot-note" id="snapshot-note" aria-live="polite"></section>
+
+      <section class="state-panel is-hidden" id="loading-state" aria-live="polite">
+        <div class="loader" aria-hidden="true"></div>
+        <div>
+          <h2>Cargando senales</h2>
+          <p>Consultando el snapshot local declarado.</p>
+        </div>
+      </section>
+
+      <section class="state-panel is-hidden" id="error-state" aria-live="assertive">
+        <div>
+          <h2>No se pudo cargar el ranking</h2>
+          <p id="error-message">Revisa que el snapshot exista y sea JSON valido.</p>
+        </div>
+        <button class="secondary-button" type="button" id="retry-button">Reintentar</button>
+      </section>
+
+      <section class="ranking-card" id="ranking-card" aria-label="Ranking de senales">
+        <div class="ranking-table" role="table" aria-describedby="result-summary">
+          <div class="ranking-row ranking-head" role="row">
+            <div role="columnheader">#</div>
+            <div role="columnheader">Impact</div>
+            <div role="columnheader">Confidence</div>
+            <div role="columnheader">Topic</div>
+            <div role="columnheader">Signal</div>
+            <div role="columnheader">Sources</div>
+            <div role="columnheader">Evidence</div>
+            <div role="columnheader">Status</div>
+            <div role="columnheader">Detected</div>
+            <div role="columnheader">
+              <span class="sr-only">Abrir detalle</span>
+            </div>
+          </div>
+          <div id="signals-body"></div>
+        </div>
+
+        <div class="empty-state is-hidden" id="empty-state">
+          <h2>No hay senales para estos filtros</h2>
+          <p>Ajusta la busqueda o limpia los filtros para volver al snapshot completo.</p>
+        </div>
+
+        <footer class="table-footer">
+          <p id="result-summary">0 senales</p>
+          <div class="pager" aria-label="Paginacion">
+            <button type="button" class="icon-button" aria-label="Pagina anterior">‹</button>
+            <button type="button" class="page-button is-active" aria-current="page">1</button>
+            <button type="button" class="page-button">2</button>
+            <button type="button" class="page-button">3</button>
+            <span aria-hidden="true">...</span>
+            <button type="button" class="page-button">18</button>
+            <button type="button" class="icon-button" aria-label="Pagina siguiente">›</button>
+          </div>
+          <label class="rows-field">
+            <span>Show</span>
+            <select aria-label="Filas por pagina">
+              <option>10</option>
+              <option>25</option>
+            </select>
+          </label>
+        </footer>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Consultar senales de AI Radar"
+  short_description: "Consulta snapshots diarios de senales AI Radar"
+  default_prompt: "Use $consult-ai-radar-signals para consultar 5 senales de hoy ordenadas por impacto."
+
+policy:
+  allow_implicit_invocation: true

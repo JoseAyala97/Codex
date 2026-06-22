@@ -1,0 +1,4 @@
+interface:
+  display_name: "Desarrollo Frontend AI Radar"
+  short_description: "Frontend AI Radar con QA visual y accesible"
+  default_prompt: "Use $desarrollo-frontend-airadar to build or revise an AI Radar frontend with real APIs or declared fixtures, responsive states, accessibility checks, clean console, and screenshots."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Guardar Senales AI Radar"
+  short_description: "Persistencia segura de senales AI Radar"
+  default_prompt: "Use $guardar-senales-airadar to validate and persist an AI Radar snapshot through the server-side API."
