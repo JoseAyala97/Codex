@@ -12,7 +12,10 @@ reproducibles.
 
 Consultar Notion antes de buscar noticias:
 
-1. Buscar la base de datos `AI Radar Sources` y consultar su data source.
+1. Buscar la base de datos `AI Radar Sources` y consultar su data source. Si la
+   integracion MCP no permite leer filas activas, usar
+   `python scripts/sync-sources.py --output config/sources.json` con
+   `NOTION_API_KEY` y `NOTION_DATABASE_ID` cuando existan.
 2. Leer las filas con `Status` igual a `Activa`. Exigir `Source`, `Type` y
    `URL`; conservar `Notes` y `Last Reviewed` cuando existan.
 3. Normalizar y escribir `config/sources.json` como cache usando este formato:
