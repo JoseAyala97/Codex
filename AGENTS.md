@@ -27,15 +27,19 @@ Antes de documentar o ejecutar un comando, verifica que este definido en
 
 Comandos disponibles:
 
+- `npm test`: ejecuta pruebas Node de contrato/API y pruebas Python de scripts.
 - `python scripts/query-signals.py --date YYYY-MM-DD --count N --order original`:
   devuelve senales de un snapshot diario como JSON.
+- `python scripts/sync-sources.py --output config/sources.json`: sincroniza
+  fuentes activas desde Notion cuando existen `NOTION_API_KEY` y
+  `NOTION_DATABASE_ID`; si no, escribe un cache parseable con fallback
+  explicito.
 - `python -m unittest discover -s test -p "test_*.py" -v`: ejecuta las pruebas
-  del script de consulta.
+  de scripts Python.
 
 La herramienta prevista es Node.js. Cuando se agreguen scripts, expone comandos
 predecibles como:
 
-- `npm test`: ejecuta pruebas de dominio con `node:test`.
 - `npm run dev`: inicia el dashboard o servidor de desarrollo local.
 - `npm run lint`: verifica el estilo del codigo.
 - `npx playwright test`: ejecuta pruebas de navegador cuando exista una UI.

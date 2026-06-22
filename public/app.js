@@ -1,6 +1,6 @@
-const SNAPSHOT_DATES = ["2026-06-11", "2026-06-10"];
-const DEFAULT_DATE = SNAPSHOT_DATES[0];
-const SNAPSHOT_PATH = "../snapshots/daily";
+const LOCAL_SNAPSHOT_DATES = ["2026-06-11", "2026-06-10"];
+const API_SNAPSHOT_PATH = "/api/snapshots";
+const LOCAL_SNAPSHOT_PATH = "../snapshots/daily";
 
 const levelRank = {
   high: 3,
@@ -63,26 +63,54 @@ const elements = {
 };
 
 const state = {
+  dates: [...LOCAL_SNAPSHOT_DATES],
+  dataSource: "local",
+  lastLoadError: null,
   snapshot: null,
   signals: [],
-  selectedDate: DEFAULT_DATE,
+  selectedDate: LOCAL_SNAPSHOT_DATES[0],
 };
 
-function init() {
-  populateDates();
+async function init() {
   attachEvents();
-  loadSnapshot(DEFAULT_DATE);
+  state.dates = await loadSnapshotDates();
+  state.selectedDate = state.dates[0] || LOCAL_SNAPSHOT_DATES[0];
+  populateDates();
+  loadSnapshot(state.selectedDate);
 }
 
 function populateDates() {
   elements.dateFilter.replaceChildren(
-    ...SNAPSHOT_DATES.map((date) => {
+    ...state.dates.map((date) => {
       const option = document.createElement("option");
       option.value = date;
       option.textContent = `${formatDate(date)} - ${formatDate(date)}`;
       return option;
     }),
   );
+}
+
+async function loadSnapshotDates() {
+  if (!canUseApi()) {
+    return [...LOCAL_SNAPSHOT_DATES];
+  }
+
+  try {
+    const response = await fetch(API_SNAPSHOT_PATH, { cache: "no-store" });
+    if (!response.ok) {
+      throw new Error(`API de snapshots respondio con HTTP ${response.status}`);
+    }
+    const payload = await response.json();
+    if (!Array.isArray(payload.dates) || payload.dates.length === 0) {
+      throw new Error("La API de snapshots no devolvio fechas disponibles");
+    }
+    state.dataSource = "api";
+    return payload.dates;
+  } catch (error) {
+    state.dataSource = "local";
+    state.lastLoadError = error;
+    return [...LOCAL_SNAPSHOT_DATES];
+  }
 }
 
 function attachEvents() {
@@ -127,16 +155,10 @@ async function loadSnapshot(date) {
   showState("loading");
 
   try {
-    const response = await fetch(`${SNAPSHOT_PATH}/${date}.json`, {
-      cache: "no-store",
-    });
-
-    if (!response.ok) {
-      throw new Error(`Snapshot ${date} respondio con HTTP ${response.status}`);
-    }
-
-    const snapshot = await response.json();
+    const { snapshot, source, error } = await fetchSnapshot(date);
     validateSnapshot(snapshot);
+    state.dataSource = source;
+    state.lastLoadError = error;
     state.snapshot = snapshot;
     state.signals = snapshot.signals.map(deriveSignal).sort((a, b) => {
       return b.rankingScore - a.rankingScore || a.title.localeCompare(b.title);
@@ -148,6 +170,52 @@ async function loadSnapshot(date) {
   } catch (error) {
     showState("error", error);
   }
+}
+
+async function fetchSnapshot(date) {
+  if (canUseApi()) {
+    try {
+      const apiResponse = await fetch(`${API_SNAPSHOT_PATH}/${date}`, {
+        cache: "no-store",
+      });
+      if (!apiResponse.ok) {
+        throw new Error(`API de snapshot ${date} respondio con HTTP ${apiResponse.status}`);
+      }
+      return {
+        snapshot: await apiResponse.json(),
+        source: "api",
+        error: null,
+      };
+    } catch (error) {
+      const localResult = await fetchLocalSnapshot(date);
+      return {
+        ...localResult,
+        error,
+      };
+    }
+  }
+
+  return fetchLocalSnapshot(date);
+}
+
+async function fetchLocalSnapshot(date) {
+  const response = await fetch(`${LOCAL_SNAPSHOT_PATH}/${date}.json`, {
+    cache: "no-store",
+  });
+
+  if (!response.ok) {
+    throw new Error(`Snapshot local ${date} respondio con HTTP ${response.status}`);
+  }
+
+  return {
+    snapshot: await response.json(),
+    source: "local",
+    error: null,
+  };
+}
+
+function canUseApi() {
+  return window.location.protocol === "http:" || window.location.protocol === "https:";
 }
 
 function validateSnapshot(snapshot) {
@@ -442,11 +510,17 @@ function showState(status, error = null) {
 }
 
 function buildSnapshotNote(snapshot) {
+  const origin = state.dataSource === "api"
+    ? "API Supabase"
+    : "snapshot local";
   const fallback = snapshot.sourceFallback?.used
     ? `Fixture con fallback de fuentes: ${snapshot.sourceFallback.reason}`
     : "Fixture con fuentes principales disponibles.";
+  const apiFallback = state.dataSource === "local" && state.lastLoadError
+    ? ` | API no disponible: ${state.lastLoadError.message}`
+    : "";
 
-  return `Datos: snapshot local ${snapshot.date} | Contrato ${snapshot.contractVersion} | ${fallback}`;
+  return `Datos: ${origin} ${snapshot.date} | Contrato ${snapshot.contractVersion} | ${fallback}${apiFallback}`;
 }
 
 function scoreColor(score) {

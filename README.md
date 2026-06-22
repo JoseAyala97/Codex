@@ -34,12 +34,40 @@ Al final del curso, AI Radar debe poder:
 
 ## Estado Inicial
 
-El starter contiene:
+El starter ya contiene una primera capa funcional de AI Radar:
 
-- `README.md`
-- `.gitignore`
+- snapshots diarios reproducibles en `snapshots/daily/`,
+- contrato JSON en `data/contracts/daily-signals.schema.json`,
+- dashboard estatico en `public/`,
+- API server-side planeada para Vercel Functions en `api/`,
+- scripts locales en `scripts/`,
+- pruebas en `test/`.
 
 La primera clase usa este estado para mostrar como `AGENTS.md` cambia la forma en que Codex entiende un proyecto antes de escribir codigo.
+
+## Comandos
+
+- `npm test`: ejecuta pruebas Node y Python.
+- `python scripts/query-signals.py --date YYYY-MM-DD --count N --order original`:
+  consulta senales desde snapshots locales.
+- `python scripts/sync-sources.py --output config/sources.json`: sincroniza
+  fuentes activas desde Notion si existen `NOTION_API_KEY` y
+  `NOTION_DATABASE_ID`; si no, escribe un fallback parseable y reporta
+  `source_fallback.used: true`.
+
+## API y Persistencia
+
+La API usa Vercel Functions:
+
+- `GET /api/snapshots`: lista fechas persistidas en Supabase.
+- `GET /api/snapshots/:date`: devuelve el snapshot persistido para una fecha.
+- `POST /api/snapshots`: valida y persiste un snapshot completo. Por seguridad,
+  `AIRADAR_DRY_RUN` es `true` por defecto y la escritura real exige
+  `AIRADAR_DRY_RUN=false`, `AIRADAR_PERSISTENCE_ENABLED=true`,
+  `SUPABASE_URL` y `SUPABASE_SERVICE_ROLE_KEY`.
+
+El dashboard intenta leer la API primero y cae a `snapshots/daily/*.json` cuando
+la API no esta disponible.
 
 ## Stack Objetivo
 
